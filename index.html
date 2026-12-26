@@ -127,6 +127,9 @@ input:focus-visible,select:focus-visible{outline:3px solid #e39a2d;outline-offse
 [hidden]{display:none!important}
 .chip.col{background:var(--cb)!important;color:var(--cc)!important;border:2px solid #0000001f!important;font-weight:600;min-height:46px}.chip.col[aria-pressed=true]{border-color:#21301f!important;box-shadow:0 0 0 1.5px #21301f}.chip.ck[aria-pressed=true]::before{content:"\2713  ";font-weight:800}
 .fam{border:0;border-radius:20px;padding:4px 16px}.fam .row{min-height:68px;border-top:1px solid var(--line)}.fam .row:first-child{border:0}.fam .row>span{font-weight:700;line-height:1.25}.fam small{display:block;font-weight:400;font-size:14px;color:var(--soft)}.fam .step b{min-width:34px;font-size:21px}.step button{border-color:var(--vc);color:var(--vc)}
+.trip{position:sticky;top:0;z-index:4;background:#23633d;color:#fff;border-radius:0 0 24px 24px;margin:0 -18px 14px;padding:calc(14px + env(safe-area-inset-top)) 20px 16px}.trip b{font:800 25px/1.15 "Bricolage Grotesque",Figtree,sans-serif}.trip .bar{height:12px;border-radius:6px;margin:10px 0 8px}.trip .bar i{background:#ffd35a;border-radius:6px;transition:width .25s}.trip p{margin:0;font-size:17px;font-weight:600}.trip p.ov{color:#ffd9a8}.trip button{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid #ffffff80;background:none;font-weight:600;font-size:15px;flex:none}
+body.intrip header{display:none}body.intrip .wrap{padding-top:0!important}.intrip .ais .buy label{min-height:68px;font-size:20px}.intrip .ais .buy input{width:38px;height:38px}
+.gosh{display:grid;grid-template-columns:52px 1fr auto;gap:14px;align-items:center;width:100%;text-align:left;border:0;border-radius:22px;background:#ffd35a;color:#2b2100;padding:14px 16px;margin:14px 0 0}.gosh svg{width:52px;height:52px;padding:12px;border-radius:50%;background:#fff;fill:none;stroke:#7a5200;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.gosh b{display:block;font-size:18px;line-height:1.2}.gosh small{font-size:15px}.gosh i{width:10px;height:10px;border:solid #7a5200;border-width:3px 3px 0 0;transform:rotate(45deg);margin-right:4px}
 .budg{border:0;border-radius:20px;padding:14px 16px}.budg .in{display:flex;align-items:center;gap:8px;font-weight:800;font-size:22px}.budg input{margin:0;width:110px;font-weight:700;font-size:20px}.budg .chips{margin:12px 0 0}.budg p{margin:0 0 10px}.budg p:last-child{margin-bottom:0}.budg .ok1{color:#1f6b3a;font-weight:700}.budg .ov1{color:#9c2f14;font-weight:700}
 
 /* --- Colori: ogni pagina e ogni pasto ha il suo --- */
@@ -708,6 +711,7 @@ function renderNow(){
   const M=el("div","mac");pt("mac").forEach((n,k)=>{const x=el("div"),b=el("div","bar"),z=el("i");z.style.width=Math.min(100,sum[k+1]/g[k]*100)+"%";z.style.background=["#ff9d7a","#ffd35a","#a9dc8c"][k];b.append(z);
     const ml=el("div","ml");ml.append(el("span","",n),el("b","",Math.round(sum[k+1])+" / "+g[k]+" g"));x.append(ml,b);M.append(x)});
   TW.append(M);H.append(TW,el("p","rng",pt("rng")(r10(plan.kcal*.9),r10(plan.kcal*1.1))));o.append(H);
+  const tb=toBuy();if(tb){const q=el("button","gosh"),z=el("span");q.id="n_shop";q.innerHTML=BAG;z.append(el("b","",pt("t_need")(tb[0])),el("small","",pt("t_cost")(gbp0(tb[1]))));q.append(z,el("i"));q.onclick=()=>go(2);o.append(q)}
   if(plan.gen)o.append(el("p","note",pt("gentarget")));
   if(all.some(x=>x.v[1]==null))o.append(el("p","note",pt("nomac")));
   o.append(el("h2","",pt("meals")),el("p","hint",pt("tapeat")));
@@ -757,6 +761,9 @@ function renderNow(){
 
 /* ---------- Piano calorie ---------- */
 const P={
+t_go:["Sono al supermercato","I'm at the supermarket"],t_gos:["Vedi solo quello che ti manca","See only what's missing"],t_out:["Esci","Exit"],t_left:[n=>n>1?"Ti mancano "+n+" cose":"Ti manca 1 cosa",n=>n>1?n+" things left":"1 thing left"],t_all:["Hai preso tutto!","You've got it all!"],
+t_in:[x=>x+" nel carrello",x=>x+" in the trolley"],t_bud:[x=>"restano "+x,x=>x+" left"],t_warn:[x=>"Con tutto il resto superi il budget di circa "+x+".",x=>"With everything else you'd go about "+x+" over budget."],t_cart:[n=>"Nel carrello ("+n+")",n=>"In the trolley ("+n+")"],
+t_rest:["Non hai trovato qualcosa? Premi qui sotto lo stesso: resta in lista per la prossima volta.","Couldn't find something? Finish anyway: it stays on your list for next time."],t_need:[n=>n>1?"Ti mancano "+n+" cose da comprare":"Ti manca 1 cosa da comprare",n=>n>1?n+" things to buy":"1 thing to buy"],t_cost:[x=>"Circa "+x+". Apri la lista",x=>"About "+x+". Open the list"],
 f_a:[["Adulti","da 13 anni in su"],["Adults","13 and over"]],f_b:[["Bambini","da 5 a 12 anni"],["Children","5 to 12"]],f_s:[["Piccoli","da 1 a 4 anni"],["Little ones","1 to 4"]],
 f_n:["Nella spesa un piccolo conta mezza porzione e un bambino tre quarti: \u00e8 una nostra stima, se mangiano di pi\u00f9 contali come adulti. Le calorie sono solo per gli adulti.","In the shopping, a little one counts as half a portion and a child as three quarters. That's our estimate: if they eat more, count them as adults. Calories are for adults only."],
 f_nut:["Sotto i 5 anni niente frutta secca intera: possono soffocare (NHS). Tritala o macinala.","No whole nuts under 5: they're a choking risk (NHS). Crush or grind them."],f_nut1:["Sotto i 5 anni: noci tritate, mai intere","Under 5: crushed nuts, never whole"],
@@ -982,7 +989,7 @@ function dish(i,key,name){
 function rebuild(){popen=null;if(plan){if(R.some((r,k)=>okR(k))){const{days,start,done,last,...g}=plan;g.got=leftGot();build(g);perr=""}else{plan=null;perr="nones"}savePlan()}}
 function renderPlan(){
   [0,1,2,3].forEach(i=>{$("t"+i).lastElementChild.textContent=pt("tabs")[i];$("t"+i).setAttribute("aria-pressed",view===i)});
-  $("cook").hidden=view!==0;$("plan").hidden=view!==1;$("shop").hidden=view!==2;$("now").hidden=view!==3;$("story").hidden=view!==4;$("me").hidden=view!==5;document.body.dataset.v=view===4?3:view;$("ava").setAttribute("aria-label",pt("prof"));$("logo").setAttribute("aria-label","Vivelta: "+pt("prof"));$("ava").innerHTML=myName()?"":'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c1-4 4-6 7.500-6s6.500 2 7.500 6"/></svg>';if(myName())$("ava").textContent=[...myName()][0].toUpperCase();document.querySelector("meta[name=theme-color]").content=["#eaf4fa","#ececfb","#fff3c9","#eaf4e2","#eaf4e2","#fbe6f1"][view];renderNow();renderStory();renderMe();
+  $("cook").hidden=view!==0;$("plan").hidden=view!==1;$("shop").hidden=view!==2;$("now").hidden=view!==3;$("story").hidden=view!==4;$("me").hidden=view!==5;document.body.dataset.v=view===4?3:view;$("ava").setAttribute("aria-label",pt("prof"));$("logo").setAttribute("aria-label","Vivelta: "+pt("prof"));$("ava").innerHTML=myName()?"":'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20c1-4 4-6 7.500-6s6.500 2 7.500 6"/></svg>';if(myName())$("ava").textContent=[...myName()][0].toUpperCase();document.querySelector("meta[name=theme-color]").content=["#eaf4fa","#ececfb","#fff3c9","#eaf4e2","#eaf4e2","#fbe6f1"][view];document.body.classList.toggle("intrip",trip&&view===2&&!!toBuyAny());awake();renderNow();renderStory();renderMe();
   const hv=[...parse($("q").value).have];$("from").textContent=hv.length?pt("from")+hv.map(i=>ING[i][L]).join(", ")+".":pt("nofrom");
   const lk=TL.filter(k=>taste[k]>0),dk=TL.filter(k=>taste[k]<0),ts=[lk.length?"\u2665 "+lk.length:"",dk.length?"\u2715 "+dk.length:""].filter(Boolean).join(", "),av=AVOID.filter(a=>avoid.includes(a[0])).map(a=>a[1+L].toLowerCase()).join(", ");
   $("tsum").textContent=pt("taste")+(ts?": "+ts:"");$("tseg").replaceChildren(tasteSeg("s_t"));$("tchips").replaceChildren(...tasteChips("ta_"));
@@ -1083,6 +1090,14 @@ function costBox(){
 const byPack=k=>k==="aglio"||k==="pelati",packN=(k,n)=>k==="aglio"?pt("heads")(n):n+" "+(L?(n===1?"tin":"tins"):n===1?"barattolo":"barattoli");
 const sname=k=>k==="pelati"?(L?"tinned tomatoes":"pomodori pelati"):k==="cosce"?(L?"chicken thighs":"cosce di pollo"):ING[k][L];
 const qty=(k,v)=>{const u=UNIT[k];return!u?Math.ceil(v/10-.01)*10+" g":k==="latte"?Math.ceil(v/50)*50+" ml":(Math.ceil(v-.01)+" "+(Math.ceil(v-.01)===1?({fette:"fetta",slices:"slice",scatolette:"scatoletta",barattoli:"barattolo",tins:"tin",spicchi:"spicchio",cloves:"clove"}[u[L]]||u[L]):u[L])).trim()};
+/* ---------- Al supermercato ---------- */
+const BAG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.500l2.200 11h10l2-8H6.500"/><circle cx="9" cy="19" r="1.500"/><circle cx="16.500" cy="19" r="1.500"/></svg>';
+let trip=store.get("mm_trip")===iso(0)||/[?&]spesa\b/.test(location.search),cartOpen=false,lock=null; // vale per oggi: se riapri l'app sei ancora nella lista
+async function awake(){try{if(trip&&view===2&&!document.hidden){if(!lock||lock.released)lock=await navigator.wakeLock.request("screen")}else if(lock){await lock.release();lock=null}}catch(e){}}
+document.addEventListener("visibilitychange",awake);
+const toBuyAny=()=>running()&&Object.values(split()).some(x=>x.buy>.01);
+const setTrip=v=>{trip=v;store.set("mm_trip",v?iso(0):"")};
+const toBuy=()=>{if(!running())return null;const n=split(),k=Object.keys(n).filter(k=>n[k].buy>.01&&!(plan.done||[]).includes(k));return k.length?[k.length,k.reduce((a,x)=>a+packs(x,n[x].buy)*PRICE[x][1],0)]:null};
 function renderShop(){
   $("sh1").textContent=pt("sh");$("ssub").textContent=pt("ssub");
   const o=$("sout");o.replaceChildren();
@@ -1091,17 +1106,27 @@ function renderShop(){
   const pr=k=>packs(k,n[k].buy)*PRICE[k][1],isIn=k=>done.includes(k),inC=buy.filter(isIn),tot=buy.reduce((a,k)=>a+pr(k),0),Q=k=>byPack(k)?packN(k,packs(k,n[k].buy)):qty(k,n[k].buy),c0=cost();
   $("shop").querySelector(".band").hidden=false;
   if(!buy.length){o.append(costBox());if(plan.last){const u=el("button","more",pt("undo"));u.id="undo";u.onclick=()=>{plan.got=plan.last.got;plan.done=plan.last.done;plan.paid=plan.last.paid;delete plan.last;savePlan();renderPlan()};o.append(u)}const b=el("button","go",pt("today"));b.style.marginTop="12px";b.onclick=()=>go(3);o.append(b,homeBox([]));return}
-  $("shop").querySelector(".band").hidden=true;const T=el("div","trol"),r=el("div","row"),b=el("div","bar"),z=el("i");z.style.width=inC.length/buy.length*100+"%";b.append(z);r.append(el("b","","\u2248 "+gbp0(tot)),el("strong","",pt("cart")(inC.length,buy.length)));T.append(el("h1","",pt("sh")),r,b,el("p","",inC.length?pt("spent")(gbp(inC.reduce((a,k)=>a+pr(k),0))):pt("till")(c0.days,ppS(),gbp(tot/c0.days/heads()))));if(c0.home>=1)T.append(el("p","y",pt("home")(gbp0(c0.home))));o.append(T);
+  $("shop").querySelector(".band").hidden=true;
+  const line=(k,cls)=>{const P0=PRICE[k],l=el("label",cls||""),i=el("input"),m=el("span","",sname(k)+" \u00b7 "+Q(k));i.type="checkbox";i.id="b_"+k;i.checked=isIn(k);
+      i.onchange=()=>{plan.done=i.checked?[...plan.done,k]:plan.done.filter(x=>x!==k);savePlan();renderShop();const z=$("b_"+k);if(z)z.focus({preventScroll:true})};
+      if(!byPack(k)&&!P0[2]&&P0[0]>1)m.append(el("small","",pt("pack")(packs(k,n[k].buy),qty(k,P0[0]))));
+      l.append(i,m,el("em","",gbp(pr(k))));return l};
+  const aisles=(list,cnt)=>AIS.forEach(([id,col,ink,ks],q)=>{const all=buy.filter(k=>ks?ks.includes(k):!AIS.some(x=>x[3]&&x[3].includes(k))),A=all.filter(k=>list.includes(k));if(!A.length)return;
+    const sec=el("section","ais"),h=el("h3","",pt("ais")[q]),c=el("div","buy");sec.style.setProperty("--a",col);sec.style.setProperty("--ai",ink);h.append(el("span","",cnt?String(A.length):all.filter(isIn).length+"/"+all.length));c.append(...A.map(k=>line(k)));sec.append(h,c);o.append(sec)});
+  const spentC=inC.reduce((a,k)=>a+pr(k),0),finish=()=>{const ks=inC.length?inC:buy;plan.last={got:{...(plan.got||{})},done:[...plan.done],paid:plan.paid||0};plan.paid=(plan.paid||0)+ks.reduce((a,k)=>a+pr(k),0);plan.got={...(plan.got||{})};ks.forEach(k=>plan.got[k]=n[k].all-n[k].home+Math.max(0,packs(k,n[k].buy)*PRICE[k][0]-n[k].buy));plan.done=plan.done.filter(k=>!ks.includes(k));store.set("mm_shopok","1");setTrip(false);savePlan();renderPlan();scrollTo(0,0);party(pt("shopok"),pt("shopokt2")(ks.length))};
+  if(trip){ // al supermercato: solo cio' che manca
+    const left=buy.filter(k=>!isIn(k)),H=el("div","trip"),r=el("div","row"),x=el("button","",pt("t_out")),b=el("div","bar"),z=el("i"),b0=bud(),rest=b0-(plan.paid||0)-spentC,over=(plan.paid||0)+tot-b0;
+    x.id="t_out";x.onclick=()=>{setTrip(false);renderPlan();scrollTo(0,0)};z.style.width=inC.length/buy.length*100+"%";b.append(z);const h=el("b","",left.length?pt("t_left")(left.length):pt("t_all"));h.id="t_h";r.append(h,x);
+    H.append(r,b,el("p","",pt("t_in")(gbp(spentC))+(b0?" \u00b7 "+(rest>=0?pt("t_bud")(gbp(rest)):pt("b_ov")(gbp(-rest))):"")));if(b0&&over>.5&&rest>=0&&left.length)H.append(el("p","ov",pt("t_warn")(gbp0(over))));o.append(H);
+    aisles(left,true);
+    const F=el("button","go"+(left.length?"":" fini"),pt("fin1")(inC.length));F.id="fini";F.onclick=finish;if(inC.length){if(left.length)o.append(el("p","note",pt("t_rest")));o.append(F);const D=el("details"),c=el("div","buy");D.id="incart";D.open=cartOpen;D.ontoggle=()=>cartOpen=D.open;D.style.borderRadius="20px";c.style.padding="0 0 10px";c.append(...inC.map(k=>line(k)));const w=el("div","ais");w.append(c);w.style.margin=0;D.append(el("summary","",pt("t_cart")(inC.length)),w);o.append(D)}
+    return}
+  const T=el("div","trol"),r=el("div","row"),b=el("div","bar"),z=el("i");z.style.width=inC.length/buy.length*100+"%";b.append(z);r.append(el("b","","\u2248 "+gbp0(tot)),el("strong","",pt("cart")(inC.length,buy.length)));T.append(el("h1","",pt("sh")),r,b,el("p","",inC.length?pt("spent")(gbp(inC.reduce((a,k)=>a+pr(k),0))):pt("till")(c0.days,ppS(),gbp(tot/c0.days/heads()))));if(c0.home>=1)T.append(el("p","y",pt("home")(gbp0(c0.home))));o.append(T);const tb=el("button","gosh");tb.id="t_in";tb.innerHTML=BAG;const tt=el("span");tt.append(el("b","",pt("t_go")),el("small","",pt("t_gos")));tb.append(tt,el("i"));tb.style.margin="0 0 14px";tb.onclick=()=>{setTrip(true);renderPlan();scrollTo(0,0);const z=$("t_h");z.tabIndex=-1;z.style.outline=0;z.focus({preventScroll:true})};o.append(tb);
   o.append(budBox(tot));
   if(store.get("mm_shopok")!=="1"){const h=el("ol","how");pt("howshop").forEach(x=>h.append(el("li","",x)));o.append(h)}
   o.append(homeBox(buy));
-  AIS.forEach(([id,col,ink,ks],q)=>{const A=buy.filter(k=>ks?ks.includes(k):!AIS.some(x=>x[3]&&x[3].includes(k)));if(!A.length)return;
-    const sec=el("section","ais"),h=el("h3","",pt("ais")[q]),c=el("div","buy");sec.style.setProperty("--a",col);sec.style.setProperty("--ai",ink);h.append(el("span","",A.filter(isIn).length+"/"+A.length));
-    A.forEach(k=>{const P0=PRICE[k],l=el("label"),i=el("input"),m=el("span","",sname(k)+" \u00b7 "+Q(k));i.type="checkbox";i.id="b_"+k;i.checked=isIn(k);
-      i.onchange=()=>{plan.done=i.checked?[...plan.done,k]:plan.done.filter(x=>x!==k);savePlan();renderShop();$("b_"+k).focus({preventScroll:true})};
-      if(!byPack(k)&&!P0[2]&&P0[0]>1)m.append(el("small","",pt("pack")(packs(k,n[k].buy),qty(k,P0[0]))));
-      l.append(i,m,el("em","",gbp(pr(k))));c.append(l)});sec.append(h,c);o.append(sec)});
-  const F=el("button","go"+(inC.length?" fini":""),inC.length?pt("fin1")(inC.length):pt("fin0"));F.id="fini";F.onclick=()=>{const ks=inC.length?inC:buy;plan.last={got:{...(plan.got||{})},done:[...plan.done],paid:plan.paid||0};plan.paid=(plan.paid||0)+ks.reduce((a,k)=>a+pr(k),0);plan.got={...(plan.got||{})};ks.forEach(k=>plan.got[k]=n[k].all-n[k].home+Math.max(0,packs(k,n[k].buy)*PRICE[k][0]-n[k].buy));plan.done=plan.done.filter(k=>!ks.includes(k));store.set("mm_shopok","1");savePlan();renderPlan();scrollTo(0,0);party(pt("shopok"),pt("shopokt2")(ks.length))};
+  aisles(buy);
+  const F=el("button","go"+(inC.length?" fini":""),inC.length?pt("fin1")(inC.length):pt("fin0"));F.id="fini";F.onclick=finish;
   const sh=el("button","more",pt("send"));sh.id="send";sh.onclick=async()=>{const x="Vivelta\n"+buy.filter(k=>!isIn(k)).map(k=>"- "+sname(k)+": "+Q(k)).join("\n");if(navigator.share){try{await navigator.share({text:x});return}catch(e){if(e.name==="AbortError")return}}try{await navigator.clipboard.writeText(x);sh.textContent=pt("copied")}catch(e){sh.textContent=pt("nocopy")}};
   o.append(F,sh,el("p","note",pt("pnote")));
 }
@@ -1127,7 +1152,7 @@ FID.forEach(i=>$(i).addEventListener("input",saveMe));
 $("f").onsubmit=e=>{e.preventDefault();const g=["age","cm","kg"].some(i=>$(i).value.trim())?target():{kcal:2000,gen:1};popen=null;perr=g.err||(R.some((r,k)=>okR(k))?"":"nones");
   if(perr){plan=null;store.set("mm_plan","")}else{build({...g,got:running()?leftGot():{}});savePlan();$("set").open=false}
   renderPlan();perr?$("pout").firstChild.scrollIntoView({block:"center"}):scrollTo(0,0)};
-view=3;
+view=trip&&toBuyAny()?2:3;
 $("logo").onclick=$("ava").onclick=()=>go(view===5?3:5);
 $("q").value=store.get("mm_q")||"";
 render();renderPlan();
