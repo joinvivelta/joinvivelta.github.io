@@ -528,7 +528,8 @@ function goalsBox(){
 }
 let progOpen=false,wish=[],pmore=8,step=0,tmode=1,werr="",fin={};
 const steps=()=>want?[0,"body","who","home","pick"]:[0,"who","home","pick"];
-const setStep=x=>{step=x;werr="";renderPlan();scrollTo(0,0);const h=$("now").querySelector("h1");if(h){h.tabIndex=-1;h.focus({preventScroll:true})}};
+let wzv=3; // le domande restano nella pagina in cui sono partite
+const setStep=x=>{if(!step)wzv=view===1?1:3;step=x;werr="";renderPlan();scrollTo(0,0);const h=$(wzv===1?"pout":"now").querySelector(".wz h1");if(h){h.tabIndex=-1;h.focus({preventScroll:true})}};
 function dietChips(pre){return AVOID.map(a=>{const b=el("button","chip",a[1+L]);b.type="button";b.setAttribute("aria-pressed",avoid.includes(a[0]));b.id=pre+a[0];
   b.onclick=()=>{avoid=avoid.includes(a[0])?avoid.filter(x=>x!==a[0]):[...avoid,a[0]];store.set("mm_no",JSON.stringify(avoid));rebuild();render();renderPlan();$(b.id).focus({preventScroll:true})};return b})}
 const dietTips=()=>["vege","vega","latte","glutine"].filter(k=>avoid.includes(k)&&!(k!=="glutine"&&k!=="vega"&&avoid.includes("vega"))).map(k=>el("p","tip",pt("tips")[k]));
@@ -692,15 +693,16 @@ function moveBox(){
   const o=el("div","goals");o.style.padding=0;o.append(G);c.append(o,seg,A);
   T.forEach((x,n)=>{const r0=el("div","row"),q=el("button","link sw",pt("del"));r0.style.marginTop=n?0:"10px";q.setAttribute("aria-label",pt("del")+": "+pt("mac2")[x[0]]);q.onclick=()=>{T.splice(n,1);put();renderNow()};r0.append(el("span","",pt("mac2")[x[0]]+" \u00b7 "+x[1]+" min"),q);c.append(r0)});
   c.append(el("p","note",pt("mnote")));return[el("h2","",pt("mt")),c]}
+function goalBtns(H,pre){pt("gs").forEach((x,n)=>{const b=el("button","go",x);b.id=pre+n;b.onclick=()=>{$("goal").value=n===0?"lose":"keep";want=n<2;store.set("mm_want",want?"1":"");if(!want)["age","cm","kg"].forEach(i=>$(i).value="");saveMe();setStep(steps()[1])};H.append(b)});}
 function renderNow(){
   const o=$("now");o.replaceChildren();
-  if(step){wizard(o);return}
+  if(step&&wzv===3){wizard(o);return}
   const i=plan?plan.days.findIndex((d,n)=>isToday(n)):-1,H=el("section","hero");
   if(i<0){
     H.classList.add("start");H.append(el("h1","",plan?pt("over"):pt("slog")));H.insertAdjacentHTML("beforeend",dishPlate(6));
     H.append(el("p","",pt("gsub")));if(!plan)H.append(el("p","ask0",pt("g0")));
     if(plan){const b=el("button","go",pt("s3"));b.onclick=()=>setStep("home");H.append(b)}
-    else pt("gs").forEach((x,n)=>{const b=el("button","go",x);b.id="g"+n;b.onclick=()=>{$("goal").value=n===0?"lose":"keep";want=n<2;store.set("mm_want",want?"1":"");if(!want)["age","cm","kg"].forEach(i=>$(i).value="");saveMe();setStep(steps()[1])};H.append(b)});
+    else goalBtns(H,"g");
     if(!plan)H.append(langSeg("sl"));
     o.append(H);if(plan)o.append(...progress());return}
   const d=plan.days[i],L0=logDay(),all=[...Object.values(L0.eat),...L0.extra],sum=[0,1,2,3].map(n=>all.reduce((a,x)=>a+(x.v[n]||0),0)),g=mt();
@@ -1002,10 +1004,10 @@ function renderPlan(){
   $("ph1").textContent=pt("h");$("psub").textContent=pt(plan||perr?"sub":"nopl");$("pnote").textContent=pt("note");$("make").textContent=pt(plan?"again":"make");
   FID.forEach(i=>$("l_"+i).textContent=pt(i));
   [["sex","sx"],["act","ac"],["goal","go"]].forEach(([i,k])=>[...$(i).options].forEach((o,n)=>o.textContent=pt(k)[n]));
-  const o=$("pout");o.replaceChildren();$("ptop").replaceChildren();
+  const o=$("pout");o.replaceChildren();$("ptop").replaceChildren();const inW=step&&wzv===1;$("plan").querySelector(".band").hidden=inW;if(inW){$("set").hidden=true;wizard(o);return}
   if(perr){const m=el("p","msg",pt(perr));m.style.marginTop="16px";o.append(m);return}
-  if(!plan){const b=el("button","go",pt("start"));b.onclick=()=>go(3);if($("set").hidden)o.append(b);return}
-  const T0=$("ptop"),left=plan.days.some((d,i)=>!passed(i));if(left){const b=el("button","go",pt("choose"));b.id="choose";b.onclick=()=>{go(3);setStep("home")};T0.append(costBox(),b)}
+  if(!plan){if($("set").hidden){const H=el("section","hero start");H.append(el("p","ask0",pt("g0")));goalBtns(H,"pg");o.append(H)}return}
+  const T0=$("ptop"),left=plan.days.some((d,i)=>!passed(i));if(left){const b=el("button","go",pt("choose"));b.id="choose";b.onclick=()=>setStep("home");T0.append(costBox(),b)}
   if(plan.hold)o.append(el("p","tip",pt("hold")));
   if(R.filter((r,k)=>okR(k)).length<10)o.append(el("p","msg",pt("few")));
   if(left)o.append(el("p","note",pt("tap")));
@@ -1018,7 +1020,7 @@ function renderPlan(){
     const left=r10(plan.kcal-tot);if(left>=60)c.append(el("p","note",pt("left")+left+pt("left2")));
     if(first)c.style.marginTop="14px";first=false;o.append(c)});
   if(!first){const b=el("button","go",pt("toshop"));b.onclick=()=>go(2);o.append(b)}
-  else{const b=el("button","go",pt("s3"));b.onclick=()=>{go(3);setStep("home")};o.append(el("p","msg",pt("over")),b)}
+  else{const b=el("button","go",pt("s3"));b.onclick=()=>setStep("home");o.append(el("p","msg",pt("over")),b)}
   if(!plan.gen){const g=el("div","big");g.append(el("b","",String(plan.kcal)),el("span","",pt("day")));o.append(g);if(!plan.hold)o.append(el("p","note",plan.kcal>plan.keep?pt("gain"):pt("why")(plan.keep,plan.kcal)));o.append(el("p","note",pt("macnote")(mt())))}
   else o.append(el("p","note",pt("free")));
 }
