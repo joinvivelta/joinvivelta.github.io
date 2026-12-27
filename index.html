@@ -461,6 +461,8 @@ empty:["Scrivi o tocca almeno un ingrediente.","Type or tap at least one ingredi
 unk:["Non conosciamo ancora: ","We don't know these yet: "],
 none:["Non abbiamo ancora una ricetta con questi ingredienti. Prova ad aggiungerne uno, per esempio uova, pasta o riso.","We don't have a recipe for these yet. Try adding one, such as eggs, pasta or rice."]};
 const $=id=>document.getElementById(id);
+try{const d=JSON.parse(sessionStorage.getItem("vv_d"));if(d){sessionStorage.removeItem("vv_d");for(const k in d)if(localStorage.getItem(k)!==d[k])localStorage.setItem(k,d[k])}}catch(e){}
+const reLoad=d=>{try{sessionStorage.setItem("vv_d",JSON.stringify(d))}catch(e){}setTimeout(()=>location.reload(),500)};
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 let L=(store.get("mm_lang")??((navigator.language||"it").startsWith("it")?"0":"1"))==="1"?1:0, open=null, shown=6, searched=false, order=0;
 const t=k=>T[k][L];
@@ -916,7 +918,7 @@ function renderBar(){barIn();const o=$("bar");o.replaceChildren();if(view!==9)re
   if(al.length){o.append(el("h2","",pt("bv_a")));if(!ad){const c=el("div","pnq"),r=el("div"),y=el("button","y",pt("bv_y"));y.id="bv_18";y.onclick=()=>{store.set("mm_18","1");renderPlan()};r.append(y);c.append(el("p","",pt("bv_g")),r);o.append(c)}else{const h=el("button","link",pt("bv_h"));h.id="bv_hide";h.style.minHeight="44px";h.onclick=()=>{store.set("mm_18","");renderPlan();scrollTo(0,0)};o.append(list(al),barLaw(),h)}}}
 function barLaw(){const w=el("div"),a=el("a","",pt("bv_dw"));a.href="https://www.drinkaware.co.uk";a.target="_blank";a.rel="noopener";a.style.cssText="display:inline-flex;min-height:44px;align-items:center";w.append(el("p","note",pt("bv_l")),a);return w}
 /* ---------- Conteggio anonimo: una volta al giorno, un codice casuale e quali cose si sono usate. Mai contenuti ---------- */
-const VER="35",CLD=()=>location.origin===HOME||/^(localhost|127\.)/.test(location.hostname),PNG=()=>window.__pg||location.origin===HOME&&!navigator.webdriver,plat=()=>IOS?"ios":/android/i.test(navigator.userAgent)?"android":"other";
+const VER="36",CLD=()=>location.origin===HOME||/^(localhost|127\.)/.test(location.hostname),PNG=()=>window.__pg||location.origin===HOME&&!navigator.webdriver,plat=()=>IOS?"ios":/android/i.test(navigator.userAgent)?"android":"other";
 const HIT={plan:1,cook:2,shop:4,add:8,fam:16,bak:32,home:64,en:128,ate:256};let hitT=null;
 function hit(b){if(store.get("mm_st")==="0"||!PNG())return;let x={};try{x=JSON.parse(store.get("mm_ps"))||{}}catch(e){}if(x.d!==iso(0))x={d:iso(0),f:0,s:-1};x.f|=b;store.set("mm_ps",JSON.stringify(x));if(x.f===x.s)return;
   clearTimeout(hitT);hitT=setTimeout(async()=>{let i=store.get("mm_id");if(!/^[0-9a-f]{16}$/.test(i||"")){i=rid(8);store.set("mm_id",i)}try{const r=await rpc("ping",{i,f:x.f,p:plat(),v:VER});if(r.ok){let y={};try{y=JSON.parse(store.get("mm_ps"))||{}}catch(e){}if(y.d===x.d){y.s=x.f;store.set("mm_ps",JSON.stringify(y))}}}catch(e){}},2500)}
@@ -953,7 +955,7 @@ async function cbRestore(c){const r=await rpc("bak_get",{i:await cbId(c)});if(r.
   let ft="";try{ft=JSON.parse(d.mm_fam).t}catch(e){}if(fam&&fam.t!==ft)rpc("fam_leave",{t:fam.t},1).catch(()=>{});const own=store.get("mm_bc");if(own&&own!==c)try{await rpc("bak_del",{i:await cbId(own)})}catch(e){}
   const old={};Object.keys(localStorage).filter(k=>k.startsWith("mm_")&&!["mm_id","mm_ps","mm_st"].includes(k)).forEach(k=>{old[k]=localStorage.getItem(k);localStorage.removeItem(k)});
   try{for(const k in d)localStorage.setItem(k,d[k]);localStorage.setItem("mm_bc",c);localStorage.setItem("mm_bs","1");localStorage.setItem("mm_hi","1")}catch(e){Object.keys(localStorage).filter(k=>k.startsWith("mm_")).forEach(k=>localStorage.removeItem(k));for(const k in old)localStorage.setItem(k,old[k]);throw e}
-  fam=null;try{sessionStorage.setItem("vv_r","1")}catch(e){}location.reload();return true}
+  fam=null;try{sessionStorage.setItem("vv_r","1")}catch(e){}reLoad({...d,mm_bc:c,mm_bs:"1",mm_hi:"1"});return true}
 const cbCard=()=>{if(!plan||!CLD()||store.get("mm_bc")||store.get("mm_bn")||plan.start>=iso(0)&&!Object.values(log).some(z=>Object.keys(z.eat).length))return[];const d=el("div","pnq"),r=el("div"),y=el("button","y",pt("cb_y")),n=el("button","",pt("cb_n"));d.id="cb_q";y.id="cb_y";n.id="cb_n";y.onclick=cbAsk;n.onclick=()=>{store.set("mm_bn","1");renderPlan()};r.append(y,n);d.append(el("p","",pt("cb_q")),r);return[d]};
 const privT=k=>pt(fam?"fm_pr":k)+(store.get("mm_bc")?pt("cb_pr"):"");
 /* ---------- Copia di riserva: un file con tutti i dati, foto comprese ---------- */
@@ -964,7 +966,7 @@ async function backup(){const d={app:"vivelta",v:1,d:iso(0),data:{}};Object.keys
 async function restore(f){let d;try{d=JSON.parse(await f.text())}catch(e){}
   const ok=d&&d.app==="vivelta"&&d.data&&typeof d.data==="object"&&Object.entries(d.data).every(([k,v])=>/^mm_[\w-]+$/.test(k)&&typeof v==="string"&&(!k.startsWith("mm_ph_")||/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(v)));
   if(!ok){party(pt("k_bad"),"");return}const old={};Object.keys(localStorage).filter(k=>k.startsWith("mm_")&&!["mm_bc","mm_bs","mm_id","mm_ps","mm_st"].includes(k)).forEach(k=>{old[k]=localStorage.getItem(k);localStorage.removeItem(k)});
-  const F=fam;try{for(const k in d.data)if(k!=="mm_fam"&&k!=="mm_fb"&&!ONLYME.has(k))localStorage.setItem(k,d.data[k]);fam=null;if(F)rpc("fam_leave",{t:F.t},1).catch(()=>{});location.reload()}catch(e){Object.keys(localStorage).filter(k=>k.startsWith("mm_")).forEach(k=>localStorage.removeItem(k));for(const k in old)localStorage.setItem(k,old[k]);party(pt("k_full"),"")}}
+  const F=fam;try{for(const k in d.data)if(k!=="mm_fam"&&k!=="mm_fb"&&!ONLYME.has(k))localStorage.setItem(k,d.data[k]);fam=null;if(F)rpc("fam_leave",{t:F.t},1).catch(()=>{});reLoad(Object.fromEntries([...["mm_bc","mm_bs","mm_st"].map(k=>[k,store.get(k)]).filter(x=>x[1]),...Object.entries(d.data)].filter(([k],n)=>k==="mm_bc"||k==="mm_bs"||k==="mm_st"||k!=="mm_fam"&&k!=="mm_fb"&&!ONLYME.has(k))))}catch(e){Object.keys(localStorage).filter(k=>k.startsWith("mm_")).forEach(k=>localStorage.removeItem(k));for(const k in old)localStorage.setItem(k,old[k]);party(pt("k_full"),"")}}
 /* ---------- Cerca: per nome, per ingrediente o per tipo ---------- */
 let sq="",scat="",sback=3,srs=[];try{srs=JSON.parse(store.get("mm_sr"))||[]}catch(e){}
 const nz=x=>x.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,""),hasI=(...a)=>k=>R[k].i.some(x=>a.includes(x[0])),nmI=re=>k=>re.test(R[k].n[0]);
