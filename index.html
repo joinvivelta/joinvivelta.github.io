@@ -851,6 +851,11 @@ const TRIED=[]; // indici delle ricette cucinate e approvate da noi: si riempie 
 const fixN=()=>Object.values(fixes).filter(x=>x.v.length).length;
 const fixTx=()=>pt("x_hd")+"\n"+Object.entries(fixes).filter(([,x])=>x.v.length).map(([k,x])=>{const r=R.find(z=>z.n[0]===k);return x.d+" \u00b7 "+(r?r.n[L]:k)+": "+x.v.map(n=>pt("x_o")[n]).join(", ")}).join("\n");
 async function shareTx(t){try{if(navigator.share){await navigator.share({text:t});return}await navigator.clipboard.writeText(t);party(pt("x_cp"),"")}catch(e){}}
+/* ---------- Invita: apre WhatsApp, Messaggi... solo il link, nessun dato ---------- */
+const HOME="https://joinvivelta.github.io";
+async function invite(){const t=pt("iv_m");if(navigator.share){try{await navigator.share({title:"Vivelta",text:t,url:HOME})}catch(e){}return}
+  try{await navigator.clipboard.writeText(t+" "+HOME);party(pt("iv_c"),"")}catch(e){party(HOME,"")}}
+const inviteBtn=()=>{const q=el("button","gosh"),z=el("span");q.id="inv";q.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.5L12 3.500l4 4M6 11.500H5V20h14v-8.500h-1"/></svg>';z.append(el("b","",pt("iv_t")),el("small","",pt("iv_s")));q.append(z,el("i"));q.onclick=invite;return q};
 /* ---------- Copia di riserva: un file con tutti i dati, foto comprese ---------- */
 async function backup(){const d={app:"vivelta",v:1,d:iso(0),data:{}};Object.keys(localStorage).filter(k=>k.startsWith("mm_")).forEach(k=>d.data[k]=localStorage.getItem(k));
   const f=new File([JSON.stringify(d)],"vivelta-"+iso(0)+".json",{type:"application/json"});store.set("mm_bk",iso(0));
@@ -1009,6 +1014,7 @@ function renderNow(){
 
 /* ---------- Piano calorie ---------- */
 const P={
+iv_t:["Invita qualcuno","Invite someone"],iv_s:["Manda Vivelta su WhatsApp o per messaggio","Send Vivelta by WhatsApp or text"],iv_m:["Prova Vivelta: ti dice cosa cucinare stasera con quello che hai in casa.","Try Vivelta: it tells you what to cook tonight with what you have at home."],iv_c:["Link copiato: incollalo dove vuoi","Link copied: paste it anywhere"],
 d_q:[q=>q===2?"porzione doppia":"una porzione e mezza",q=>q===2?"double serving":"1\u00bd servings"],
 z_t:["Cerca un piatto","Search for a dish"],z_ph:["Piatto o ingrediente","Dish or ingredient"],z_x:["Annulla","Cancel"],z_r:["Ricerche recenti","Recent searches"],z_k:["Scegli per tipo","Browse"],z_a:["Vedi tutti i tipi","All types"],z_n:[n=>n===1?"1 piatto":n+" piatti",n=>n===1?"1 dish":n+" dishes"],z_0:["Prova con un ingrediente, per esempio \u00abzucchine\u00bb.","Try an ingredient, like \u201ccourgettes\u201d."],
 z_c:[["Con quello che hai","In 20 minuti","Pi\u00f9 proteine","Sane ed equilibrate","Meno di una sterlina","Pasta","Riso","Pollo","Pesce","Carne","Uova","Zuppe","Insalate"],["With what you have","In 20 minutes","More protein","Healthy and balanced","Under a pound","Pasta","Rice","Chicken","Fish","Beef","Eggs","Soups","Salads"]],
@@ -1316,7 +1322,7 @@ function renderMe(){
   const o=$("me");if(view!==5){o.replaceChildren();return}
   o.replaceChildren();const bd=el("div","band"),c=el("div","card me1"),av=el("div","ava",myName()?[...myName()][0].toUpperCase():"?"),l=el("label","",pt("nm")),n=el("input");bd.append(el("h1","",pt("prof")),el("p","sub",pt("profs")));
   n.id="nm";n.maxLength=20;n.autocomplete="given-name";n.value=myName();n.oninput=()=>{store.set("mm_nm",n.value);av.textContent=myName()?[...myName()][0].toUpperCase():"?";$("ava").textContent=av.textContent};l.style.fontWeight=600;l.append(n);c.append(av,l);
-  if(Object.values(log).some(z=>[...Object.values(z.eat),...z.extra].some(x=>x.k))){const S9=progress()[1];S9.id="me_st";S9.style.margin="14px 0 0";o.append(bd,c,S9)}else o.append(bd,c);o.append(el("h2","",L?"Language \u00b7 Lingua":"Lingua \u00b7 Language"),langSeg("ml"));
+  if(Object.values(log).some(z=>[...Object.values(z.eat),...z.extra].some(x=>x.k))){const S9=progress()[1];S9.id="me_st";S9.style.margin="14px 0 0";o.append(bd,c,S9)}else o.append(bd,c);o.append(inviteBtn(),el("h2","",L?"Language \u00b7 Lingua":"Lingua \u00b7 Language"),langSeg("ml"));
   const P1=el("div","card pbox"),row=(a,b,f,id)=>{const q=el("button","prow"),z=el("span","",a);z.append(el("small","",b));q.id=id;q.append(z);q.onclick=f;P1.append(q)},openSet=(...ids)=>()=>{go(1);$("set").hidden=false;$("set").open=true;ids.forEach(i=>$(i).open=true);$(ids[0]||"set").scrollIntoView({block:"start"})};
   if(plan){
     const lk=TL.filter(k=>taste[k]>0).length,dk=TL.filter(k=>taste[k]<0).length;
