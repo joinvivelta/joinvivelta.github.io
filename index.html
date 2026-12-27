@@ -918,7 +918,7 @@ function renderBar(){barIn();const o=$("bar");o.replaceChildren();if(view!==9)re
   if(al.length){o.append(el("h2","",pt("bv_a")));if(!ad){const c=el("div","pnq"),r=el("div"),y=el("button","y",pt("bv_y"));y.id="bv_18";y.onclick=()=>{store.set("mm_18","1");renderPlan()};r.append(y);c.append(el("p","",pt("bv_g")),r);o.append(c)}else{const h=el("button","link",pt("bv_h"));h.id="bv_hide";h.style.minHeight="44px";h.onclick=()=>{store.set("mm_18","");renderPlan();scrollTo(0,0)};o.append(list(al),barLaw(),h)}}}
 function barLaw(){const w=el("div"),a=el("a","",pt("bv_dw"));a.href="https://www.drinkaware.co.uk";a.target="_blank";a.rel="noopener";a.style.cssText="display:inline-flex;min-height:44px;align-items:center";w.append(el("p","note",pt("bv_l")),a);return w}
 /* ---------- Conteggio anonimo: una volta al giorno, un codice casuale e quali cose si sono usate. Mai contenuti ---------- */
-const VER="36",CLD=()=>location.origin===HOME||/^(localhost|127\.)/.test(location.hostname),PNG=()=>window.__pg||location.origin===HOME&&!navigator.webdriver,plat=()=>IOS?"ios":/android/i.test(navigator.userAgent)?"android":"other";
+const VER="37",CLD=()=>location.origin===HOME||/^(localhost|127\.)/.test(location.hostname),PNG=()=>window.__pg||location.origin===HOME&&!navigator.webdriver,plat=()=>IOS?"ios":/android/i.test(navigator.userAgent)?"android":"other";
 const HIT={plan:1,cook:2,shop:4,add:8,fam:16,bak:32,home:64,en:128,ate:256};let hitT=null;
 function hit(b){if(store.get("mm_st")==="0"||!PNG())return;let x={};try{x=JSON.parse(store.get("mm_ps"))||{}}catch(e){}if(x.d!==iso(0))x={d:iso(0),f:0,s:-1};x.f|=b;store.set("mm_ps",JSON.stringify(x));if(x.f===x.s)return;
   clearTimeout(hitT);hitT=setTimeout(async()=>{let i=store.get("mm_id");if(!/^[0-9a-f]{16}$/.test(i||"")){i=rid(8);store.set("mm_id",i)}try{const r=await rpc("ping",{i,f:x.f,p:plat(),v:VER});if(r.ok){let y={};try{y=JSON.parse(store.get("mm_ps"))||{}}catch(e){}if(y.d===x.d){y.s=x.f;store.set("mm_ps",JSON.stringify(y))}}}catch(e){}},2500)}
@@ -1669,7 +1669,7 @@ function famJoin(c,back){const i=el("input","cin"),e=el("p","err"),b=el("button"
   sheet(pt(back?"cb_any":"fm_j"),el("p","",back?pt("cb_ap")+(plan?" "+pt("cb_rw"):""):pt("fm_jp")+(plan?" "+pt("fm_jr"):"")+(fam?" "+pt("fm_js"):"")),l,...(!c&&navigator.clipboard&&navigator.clipboard.readText?[pa]:[]),e,b,lnk("fm_no",pt(back?"bk":"fm_no"),back||closeWl),el("p","note",(back?pt("cb_fn"):"")+pt("fm_sh")))}
 let fask="";
 function famSec(){const r=[el("h2","",pt("fm_t"))];r[0].id="fm_h";
-  if(!fam){const q=famBtn(),k=el("button","link",pt("fm_h"));k.id="fm_have";k.style.margin="6px 0 0";k.onclick=()=>famJoin("");r.push(q,k);return r}
+  if(!fam){const q=famBtn(),k=el("button","link",pt("fm_h"));k.id="fm_have";k.style.margin="6px 0 0";k.onclick=()=>famJoin("",closeWl);r.push(q,k);return r}
   const c=el("div","card pbox"),row=(a,b,f,id)=>{const q=el("button","prow"),z=el("span","",a);z.append(el("small","",b));q.id=id;q.append(z);q.onclick=f;c.append(q);return z.lastChild};
   row(pt("fm_n")(fam.n),fsay(),()=>{sync();go(2)},"fm_1").id="fm_st";row(pt("fm_iv"),pt("fm_bs"),famCode,"fm_2");
   row(pt("pn_t"),pt(pnOn()?"pn_on":PUSH()?"pn_of":IOS&&!ALONE()?"pn_ho":"pn_of"),()=>{if(pnOn())pnStop(fam.t).then(()=>renderMe());else pnTurn()},"fm_5");
