@@ -198,6 +198,7 @@ body.hh .wrap{padding-top:0!important}body.hh header{position:absolute;z-index:4
 @keyframes din{from{opacity:0;transform:scale(1.04)}}@media (prefers-reduced-motion:reduce){.disc img{animation:none}}
 .inh{margin:22px 0 0}.inh .row{align-items:baseline}.inh h2{margin:0}.sc{display:flex;gap:10px;overflow-x:auto;margin:12px -18px 0;padding:3px 18px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.sc::-webkit-scrollbar{display:none}.sc>*{flex:none}.sc{align-items:flex-start}#set .opt+.grid3,#set .opt+div{margin-top:16px}
 .dc{width:168px;border:0;background:none;padding:0;text-align:left;scroll-snap-align:start}.dc .ph{width:168px;height:206px;aspect-ratio:auto;border-radius:18px}.dc b{display:block;margin-top:9px;font-size:16px;line-height:1.22}.dc small{display:block;color:var(--soft);font-size:15px;margin-top:2px}
+.crit{margin:-8px 0 0;color:var(--soft);font-size:15px;line-height:1.4}.five{display:flex;align-items:center;gap:12px;margin:-2px 0 14px;font-size:16px}.five span{display:flex;gap:5px}.five i{width:15px;height:15px;border-radius:50%;background:var(--vt)}.five i.y{background:var(--vc)}
 .why{display:grid;gap:10px}.why button{display:grid;grid-template-columns:84px 1fr;gap:14px;align-items:center;text-align:left;border:1px solid var(--line);border-radius:18px;background:#fff;padding:0;overflow:hidden;min-height:88px}.why .ph{width:84px;height:100%;min-height:88px;aspect-ratio:auto;border-radius:0}.why b{display:block;font-size:18px}.why small{font-size:15px;color:var(--soft);display:block;padding-right:12px;line-height:1.3}
 .tru{margin:34px 0 6px;padding:18px 0 0;border-top:1px solid var(--line);color:var(--soft);font-size:15px;line-height:1.45}.tru p{margin:0 0 8px}
 #now .lng{background:var(--vt);margin:18px 0 0}#now .lng button[aria-pressed=true]{background:#fff}
@@ -387,7 +388,7 @@ function calc(r,have){ // i facoltativi contano solo se li hai
 const r10=n=>Math.round(n/10)*10;
 const label=id=>id==="olio"?(L?"oil":"olio"):ING[id][L];
 const T={
-sort:[["Più pronte","Meno calorie","Più proteine"],["Ready first","Fewest calories","Most protein"]],
+sort:[["Più pronte","Meno calorie","Più proteine","Più verdura"],["Ready first","Fewest calories","Most protein","Most veg"]],
 per:["a porzione","per serving"],nut:[["kcal","proteine","carboidrati","grassi"],["kcal","protein","carbs","fat"]],
 tip:["Pesa di più: ","Biggest share: "],ofk:["kcal su","of"],skip:["non contato","not counted"],
 oiltip:[" Ogni cucchiaio d'olio aggiunge circa 120 kcal: misuralo, non versarlo a occhio."," Each tablespoon of oil adds about 120 kcal: measure it rather than pouring by eye."],
@@ -440,7 +441,7 @@ function match(have){
   return R.map((r,k)=>({r,k,miss:r.i.filter(x=>!x[3]&&!have.has(x[0])).map(x=>x[0]),
     main:r.i.filter(x=>!x[3]&&have.has(x[0])).length,used:r.i.filter(x=>have.has(x[0])).length,c:calc(r,plan?ALL:have)}))
   .filter(m=>m.main>0&&m.miss.length<=2&&okR(m.k))
-  .sort((a,b)=>a.miss.length-b.miss.length||(order===1?a.c.tot[0]-b.c.tot[0]:order===2?b.c.tot[1]-a.c.tot[1]:0)||love(b.k)-love(a.k)||b.used-a.used||a.r.t-b.r.t);
+  .sort((a,b)=>a.miss.length-b.miss.length||(order===1?a.c.tot[0]-b.c.tot[0]:order===2?b.c.tot[1]-a.c.tot[1]:order===3?vegN(b.k)-vegN(a.k):0)||love(b.k)-love(a.k)||b.used-a.used||a.r.t-b.r.t);
 }
 function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
 function detail(m,have,f){
@@ -576,7 +577,7 @@ function goalsBox(){
   pt("gl").forEach((x,i)=>{const v=Math.min(w.v[i],NEED[i]),y=v>=NEED[i],g=el("div","goal"+(y?" y":"")),a=el("div","row"),b=el("div","bar"),z=el("i");z.style.width=v/NEED[i]*100+"%";b.append(z);
     a.append(el("span","",x),el("span","time",v+" "+pt("of")+" "+NEED[i]));g.append(a,b);c.append(g)});return c;
 }
-let progOpen=false,dayOpen=null,wish=[],pmore=8,step=0,tmode=1,werr="",fin={};
+let gopen=false,progOpen=false,dayOpen=null,wish=[],pmore=8,step=0,tmode=1,werr="",fin={};
 const steps=()=>want?[0,"body","who","home","pick"]:[0,"who","home","pick"];
 let wzv=3; // le domande restano nella pagina in cui sono partite
 const setStep=x=>{if(!step)wzv=view===1?1:3;step=x;werr="";renderPlan();scrollTo(0,0);const h=$(wzv===1?"pout":"now").querySelector(".wz h1");if(h){h.tabIndex=-1;h.focus({preventScroll:true})}};
@@ -745,9 +746,17 @@ function moveBox(){
   T.forEach((x,n)=>{const r0=el("div","row"),q=el("button","link sw",pt("del"));r0.style.marginTop=n?0:"10px";q.setAttribute("aria-label",pt("del")+": "+pt("mac2")[x[0]]);q.onclick=()=>{T.splice(n,1);put();renderNow()};r0.append(el("span","",pt("mac2")[x[0]]+" \u00b7 "+x[1]+" min"),q);c.append(r0)});
   c.append(el("p","note",pt("mnote")));return[el("h2","",pt("mt")),c]}
 const prof=()=>store.get("mm_prof")||"";
-const WHY=[["lose",30],["gym",44],["fam",6],["save",4]];
-function goalBtns(H,pre){const w=el("div","why");WHY.forEach(([p,ph],n)=>{const b=el("button"),z=el("span"),t=pt("whyp")[n];b.innerHTML='<img class="ph" alt="" src="'+PHOTO[ph][0]+'">';z.append(el("b","",t[0]),el("small","",t[1]));b.append(z);b.id=pre+n;
-  b.onclick=()=>{store.set("mm_prof",p);$("goal").value=p==="lose"?"lose":p==="gym"?"gain":"keep";want=p==="lose"||p==="gym";store.set("mm_want",want?"1":"");if(!want)["age","cm","kg"].forEach(i=>$(i).value="");saveMe();setStep(steps()[1])};w.append(b)});H.append(w)}
+// Verdura: 80 g = 1 porzione, legumi al massimo una al giorno, patate escluse (regola NHS «5 A Day»). Aglio e limone non contati.
+const VEG=["pomodori","zucchine","cipolla","spinaci","piselli","carote","peperoni","melanzane","broccoli","funghi"],PUL=["ceci","fagioli","lenticchie"];
+const vegG=(k,have=ALL)=>{let v=0,l=0;for(const[id,a,,op]of R[k].i){if(op&&!have.has(id))continue;const g=(/^\d+ g/.test(a)?parseFloat(a):(a[0]==="\u00bd"?.5:parseFloat(a))*(PIECE[id]||0))/2;if(VEG.includes(id))v+=g;else if(PUL.includes(id))l+=id==="lenticchie"?g*2.4:g}return[v,l]}; // lenticchie: da secche a cotte
+const vegN=(k,q=1,have)=>{const[v,l]=vegG(k,have);return Math.floor(v*q/80+.01)+(l*q>=80?1:0)};
+const vegL=n=>pt(n===1?"h_1":"h_n");
+// Sano per noi: almeno 2 porzioni, niente carne rossa, al massimo 650 kcal e meta' delle calorie dai grassi
+const HEAL=k=>vegN(k)>=2&&!R[k].i.some(x=>x[0]==="manzo")&&RC[k].tot[0]<=650&&RC[k].tot[3]*9/RC[k].tot[0]<=.5;
+function vegDay(d){let v=0,l=0,f=0;[d.l,d.c].forEach(m=>{const[a,b]=vegG(m.k);v+=a*m.q;l+=b*m.q});[BI[d.b],...d.s.map(x=>SI[x])].forEach(o=>{for(const id in o){if(id==="mele"||id==="banane")f+=o[id];else if(VEG.includes(id))v+=o[id]*(GR[id]||1)}});return Math.floor(v/80+.01)+f+(l>=80?1:0)}
+const WHY=[["lose",30],["gym",44],["fam",6],["save",4],["sano",39]];
+function goalBtns(H,pre){const w=el("div","why");[0,4,1,2,3].forEach(n=>{const[p,ph]=WHY[n],b=el("button"),z=el("span"),t=pt("whyp")[n];b.innerHTML='<img class="ph" alt="" src="'+PHOTO[ph][0]+'">';z.append(el("b","",t[0]),el("small","",t[1]));b.append(z);b.id=pre+n;
+  b.onclick=()=>{store.set("mm_prof",p);gopen=false;if(view===5)view=3;$("goal").value=p==="lose"?"lose":p==="gym"?"gain":"keep";want=p==="lose"||p==="gym";store.set("mm_want",want?"1":"");if(!want)["age","cm","kg"].forEach(i=>$(i).value="");saveMe();setStep(steps()[1])};w.append(b)});H.append(w)}
 /* ---------- Il piatto del momento ---------- */
 const TOP=[3,4,6,8,11,21,24,25,30,39,40,41,44,47,48,49,50,51]; // le foto migliori aprono l'app
 const slotNow=()=>{const h=new Date().getHours();return h>=5&&h<15?"l":"c"};
@@ -766,7 +775,7 @@ function another(back){const t=tonight();if(!t)return;const l=tonList();if(ton.d
 const money=k=>L?gbp(unitCost(k))+" each":gbp(unitCost(k))+" a testa";
 const seen0=()=>{const h=parse($("q").value).have;return plan||!h.size?ALL:h},calN=k=>calc(R[k],seen0());
 const scale=(c,q)=>q===1?c:(z=>({rows:c.rows.map(z),tot:c.tot.map(v=>v*q),top:z(c.top)}))(w=>({...w,v:w.v.map(v=>v*q)}));
-function facts(k,oo,q=1){const c=calN(k).tot.map(x=>x*q),v={t:[R[k].t,"min"],k:[r10(c[0]),"kcal"],p:[Math.round(c[1])+" g",T.nut[L][1]],m:[gbp(unitCost(k)*q),pt(q===1?"each":"each2")]},o={gym:"pktm",lose:"kptm",save:"mtkp",fam:"tmkp"}[prof()]||"tkpm",u=el("ul","fx");[...(oo||o)].slice(0,3).forEach(x=>{const li=el("li"),z=v[x];li.append(el("b","",String(z[0]))," "+z[1]);u.append(li)});return u}
+function facts(k,oo,q=1){const c=calN(k).tot.map(x=>x*q),v={t:[R[k].t,"min"],k:[r10(c[0]),"kcal"],p:[Math.round(c[1])+" g",T.nut[L][1]],m:[gbp(unitCost(k)*q),pt(q===1?"each":"each2")]},hn=vegN(k,q,seen0()),o={sano:hn?"htp":"tkp",gym:"pktm",lose:"kptm",save:"mtkp",fam:"tmkp"}[prof()]||"tkpm",u=el("ul","fx");v.h=[hn,vegL(hn)];[...(oo||o)].filter(x=>x!=="h"||hn).slice(0,3).forEach(x=>{const li=el("li"),z=v[x];li.append(el("b","",String(z[0]))," "+z[1]);u.append(li)});return u}
 function disc(){
   const t=tonight(),s=el("section","disc"),w=el("div","in");if(!t)return null;
   const k=t.k,have=parse($("q").value).have,miss=R[k].i.filter(x=>!x[3]&&!have.has(x[0])).map(x=>x[0]),ate=logDay().eat[t.s]||logDay().extra.some(x=>x.k===vkey(k)),src=myPic(k)||(PHOTO[k]&&PHOTO[k][0]);
@@ -784,16 +793,16 @@ function homeStrip(){const w=el("section","inh"),r=el("div","row"),p=parse($("q"
   w.append(r,c);return w}
 function dishCard(k,sub){const b=el("button","dc");b.innerHTML=dishPlate(k);const im=b.querySelector("img");if(im)im.loading="lazy";b.append(el("b","",R[k].n[L]),el("small","",sub));b.onclick=()=>openRec(k,1);return b}
 function shelves(){const have=parse($("q").value).have,ok=R.map((r,k)=>k).filter(k=>okR(k)&&(PHOTO[k]||myPic(k))),mi=k=>R[k].i.filter(x=>!x[3]&&!have.has(x[0])).length,out=[],
-  S1={now:[pt("s_now"),have.size?ok.filter(k=>!mi(k)):[],k=>R[k].t+" min"],prot:[pt("s_prot"),ok.filter(k=>PROT(k)>=4.2).sort((a,b)=>PROT(b)-PROT(a)),k=>Math.round(RC[k].tot[1])+" g "+T.nut[L][1]],fast:[pt("s_fast"),ok.filter(k=>R[k].t<=20).sort((a,b)=>R[a].t-R[b].t),k=>R[k].t+" min"],cheap:[pt("s_cheap"),ok.filter(k=>unitCost(k)<=1).sort((a,b)=>unitCost(a)-unitCost(b)),k=>gbp(unitCost(k))+" "+pt("each")],light:[pt("s_light"),ok.filter(k=>RC[k].tot[0]<=450).sort((a,b)=>RC[a].tot[0]-RC[b].tot[0]),k=>"\u2248 "+r10(RC[k].tot[0])+" kcal"]},
-  od={gym:["now","prot","fast","cheap"],lose:["now","light","prot","fast"],save:["now","cheap","fast","light"],fam:["now","fast","cheap","prot"]}[prof()]||["now","fast","prot","cheap"];
-  od.forEach(x=>{const[t,l,f]=S1[x];if(l.length<2)return;const c=el("div","sc");c.append(...l.slice(0,10).map(k=>dishCard(k,f(k))));out.push(el("h2","",t),c)});return out}
+  S1={now:[pt("s_now"),have.size?ok.filter(k=>!mi(k)):[],k=>R[k].t+" min"],prot:[pt("s_prot"),ok.filter(k=>PROT(k)>=4.2).sort((a,b)=>PROT(b)-PROT(a)),k=>Math.round(RC[k].tot[1])+" g "+T.nut[L][1]],fast:[pt("s_fast"),ok.filter(k=>R[k].t<=20).sort((a,b)=>R[a].t-R[b].t),k=>R[k].t+" min"],cheap:[pt("s_cheap"),ok.filter(k=>unitCost(k)<=1).sort((a,b)=>unitCost(a)-unitCost(b)),k=>gbp(unitCost(k))+" "+pt("each")],heal:[pt("s_heal"),ok.filter(k=>HEAL(k)).sort((a,b)=>vegN(b)-vegN(a)),k=>vegN(k)+" "+vegL(vegN(k))],light:[pt("s_light"),ok.filter(k=>RC[k].tot[0]<=450).sort((a,b)=>RC[a].tot[0]-RC[b].tot[0]),k=>"\u2248 "+r10(RC[k].tot[0])+" kcal"]},
+  od={sano:["heal","now","fast","light"],gym:["now","prot","heal","fast"],lose:["now","light","heal","prot"],save:["now","cheap","heal","fast"],fam:["now","fast","heal","cheap"]}[prof()]||["now","heal","fast","prot","cheap"];
+  od.forEach(x=>{const[t,l,f]=S1[x];if(l.length<2)return;const c=el("div","sc");c.append(...l.slice(0,10).map(k=>dishCard(k,f(k))));out.push(el("h2","",t),...(x==="heal"?[el("p","crit",pt("h_c"))]:[]),c)});return out}
 /* ---------- Ricetta a tutta pagina ---------- */
 let rk=null,rq=1,rfrom=3,ry=0;
 function openRec(k,q){rfrom=view;ry=scrollY;rk=k;rq=q||1;go(7)}
 function renderRec(){const o=$("rec");if(view!==7||rk==null){o.replaceChildren();return}o.replaceChildren();
   const t=el("div","top1"),b=el("button","bk");t.innerHTML=dishPlate(rk);b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';b.id="r_bk";b.setAttribute("aria-label",pt("bk"));b.onclick=()=>{const y=ry;go(rfrom);scrollTo(0,y)};t.append(b);
   const g=el("button","go",pt("d_go"));g.id="r_go";g.onclick=()=>openCook(rk,rq);const have=parse($("q").value).have;
-  o.append(t,el("h1","",R[rk].n[L]),facts(rk,"tm",rq),g);
+  o.append(t,el("h1","",R[rk].n[L]),facts(rk,"tmh",rq),g);
   const i=dayI(),s0=slotNow();if(i>=0&&plan.days[i][s0].k!==rk){const m=el("button","more",pt(s0==="l"?"r_putl":"r_put"));m.id="r_put";m.style.marginTop="10px";m.onclick=()=>{const D=plan.days[i],x=D[s0==="l"?"c":"l"],G=plan.kcal-B[D.b][1]-150-mk(x),e=RC[rk].tot[0];D[s0]={k:rk,q:[1,1.5,2].reduce((a,q)=>Math.abs(e*q-G)<Math.abs(e*a-G)?q:a)};snacks(D,plan.kcal);savePlan();go(3)};o.append(m)}
   o.append(detail({r:R[rk],k:rk,miss:[],c:scale(calN(rk),rq)},seen0(),eaters()*rq/2))}
 /* ---------- Voce: la legge il telefono, senza internet e senza costi ---------- */
@@ -849,7 +858,7 @@ function renderNow(){
   const tb=toBuy();if(tb){const q=el("button","gosh"),z=el("span");q.id="n_shop";q.innerHTML=BAG;z.append(el("b","",pt("t_need")(tb[0])),el("small","",pt("t_cost")(gbp0(tb[1]))));q.append(z,el("i"));q.onclick=()=>go(2);o.append(q)}
   if(plan.gen)DY.append(el("p","note",pt("gentarget")));
   if(all.some(x=>x.v[1]==null))DY.append(el("p","note",pt("nomac")));
-  const ML=el("div","meals");o.append(el("h2","",pt("meals")),el("p","hint",pt("tapeat")),ML);
+  const ML=el("div","meals");o.append(el("h2","",pt("meals")),el("p","hint",pt("tapeat")),(()=>{const n=vegDay(d),f=el("p","five"),s=el("span");s.setAttribute("aria-hidden","true");for(let j=0;j<5;j++)s.append(el("i",j<n?"y":""));f.id="five";f.append(s,el("b","",pt("h_d")(n)));return f})(),ML);
   const hr=new Date().getHours()+new Date().getMinutes()/60,cur=hr<10.5?0:hr<15?1:hr<18?2:3,OR=["b","l","s","c"].map((k,n)=>[k,n]).filter(([k,n])=>n>=cur&&!L0.eat[k]&&(k!=="s"||d.s.length))[0];
   const sl=pt("slot"),row=(key,slot,name,v,pl,dish)=>{
     const E=L0.eat[key],nw=OR&&OR[0]===key;
@@ -897,12 +906,14 @@ function renderNow(){
 
 /* ---------- Piano calorie ---------- */
 const P={
+s_heal:["Sane ed equilibrate","Healthy and balanced"],h_c:["Almeno 2 porzioni di verdura o legumi a testa, niente carne rossa, grassi sotto controllo.","At least 2 portions of veg or pulses each, no red meat, fat kept in check."],h_1:["porzione di verdura","portion of veg"],h_n:["porzioni di verdura","portions of veg"],
+h_d:[n=>n>=5?"Frutta e verdura: oggi arrivi a 5 porzioni":"Frutta e verdura: oggi "+n+" su 5",n=>n>=5?"Fruit and veg: you reach 5 portions today":"Fruit and veg: "+n+" of 5 today"],
 v_t:["Leggila ad alta voce","Read it aloud"],v_s:["Tu cucini, io ti leggo ogni passo","You cook, I read out each step"],v_on:["Attiva: tocca per spegnere","On: tap to turn off"],v_bad:["La voce non parte su questo telefono","The voice isn't working on this phone"],v_re:["Rileggi","Read again"],v_use:["Dosi","Amounts"],v_end:["Il tempo \u00e8 finito.","Time's up."],
-whyp:[[["Perdere peso","Piatti che saziano, calorie calcolate su di te"],["Mangiare per allenarmi","Pi\u00f9 proteine a ogni pasto, senza complicarti la vita"],["Cene per la famiglia","Decise in un attimo, anche per i bambini"],["Spendere meno","Prima quello che hai in casa, poi il resto"]],[["Lose weight","Filling dishes, calories worked out for you"],["Eat for training","More protein at every meal, kept simple"],["Family dinners","Decided in a moment, children included"],["Spend less","What you have first, then the rest"]]],
+whyp:[[["Perdere peso","Piatti che saziano, calorie calcolate su di te"],["Mangiare per allenarmi","Pi\u00f9 proteine a ogni pasto, senza complicarti la vita"],["Cene per la famiglia","Decise in un attimo, anche per i bambini"],["Spendere meno","Prima quello che hai in casa, poi il resto"],["Mangiare sano","Pi\u00f9 verdura ogni giorno, senza contare le calorie"]],[["Lose weight","Filling dishes, calories worked out for you"],["Eat for training","More protein at every meal, kept simple"],["Family dinners","Decided in a moment, children included"],["Spend less","What you have first, then the rest"],["Eat healthily","More veg every day, no calorie counting"]]],
 d_c:["Stasera","Tonight"],d_l:["A pranzo","For lunch"],d_ate:["Cucinato oggi","Cooked today"],d_go:["Cucinala","Cook it"],d_an:["Un'altra","Another"],d_how:["Com'\u00e8 venuta?","How did it go?"],d_all:["Hai gi\u00e0 tutto in casa","You have everything"],d_miss:["Ti manca: ","You need: "],each:["a porzione","a serving"],each2:["a testa","each"],
 i_t:["In casa hai","At home you have"],i_all:["Scrivi","Type"],s_now:["Pronte con quello che hai","Ready with what you have"],s_prot:["Le pi\u00f9 proteiche","Highest in protein"],s_fast:["In tavola in 20 minuti","On the table in 20 minutes"],s_cheap:["Meno di una sterlina","Under a pound"],s_light:["Leggere e buone","Light and good"],
 x_t:["Calorie, movimento e progressi","Calories, movement and progress"],x_s:[(a,b)=>a+" kcal su "+b+" oggi",(a,b)=>a+" of "+b+" kcal today"],n_new:["Prepara la nuova settimana","Plan your next week"],n_news:["Il piano \u00e8 finito","Your plan has ended"],
-tru:[["Le calorie sono calcolate ingrediente per ingrediente. I prezzi sono medie del Regno Unito, alcuni stimati da noi.","I tuoi dati restano su questo telefono."],["Calories are worked out ingredient by ingredient. Prices are UK averages, some estimated by us.","Your data stays on this phone."]],
+tru:[["Una porzione di verdura sono 80 g, come dice l'NHS: i legumi contano una volta al giorno, le patate no. Nei piatti sani non misuriamo ancora sale e grassi saturi.","Le calorie sono calcolate ingrediente per ingrediente. I prezzi sono medie del Regno Unito, alcuni stimati da noi.","I tuoi dati restano su questo telefono."],["One portion of veg is 80 g, as the NHS says: pulses count once a day, potatoes don't. We don't yet measure salt or saturated fat in the healthy dishes.","Calories are worked out ingredient by ingredient. Prices are UK averages, some estimated by us.","Your data stays on this phone."]],
 r_put:["Mettila stasera","Have it tonight"],r_putl:["Mettila a pranzo","Have it for lunch"],b_g:["Cosa vuoi ottenere?","What are you after?"],b_go:[["Restare cos\u00ec","Scendere di peso","Mettere massa"],["Stay as I am","Lose weight","Build muscle"]],
 c_pre:["Prepara tutto","Get everything ready"],c_q:[x=>"Porzioni da "+x+".",x=>"Servings of "+x+"."],c_st:["Comincia","Start"],c_tm:[x=>"Avvia "+x+" minuti",x=>"Start "+x+" minutes"],c_re:["Riprendi","Resume"],c_end:["Tempo!","Time's up!"],c_done:["\u00c8 pronta","It's ready"],c_bon:["Buon appetito","Enjoy your meal"],c_save:[x=>"Hai usato circa "+x+" di cibo che avevi gi\u00e0.",x=>"You used about "+x+" of food you already had."],c_ok:["L'ho segnata nella tua giornata.","I've added it to your day."],c_fin:["\u00c8 finito qualcosa?","Run out of anything?"],c_close:["Chiudi","Close"],
 q_l:[n=>n+(n>1?" sfusi":" sfuso"),n=>n+" loose"],q_b:[(n,q)=>n+(n>1?" sacchetti da ":" sacchetto da ")+q,(n,q)=>n+(n>1?" bags of ":" bag of ")+q],q_need:["Per il piano: ","For your plan: "],q_ed:["Cambia le quantit\u00e0","Change amounts"],q_ok:["Fatto","Done"],
@@ -1083,7 +1094,7 @@ const BASE=["manzo","salmone","uova","pasta","riso","patate","pane","pollo","ton
 const bases=k=>R[k].i.filter(x=>!x[3]&&BASE.includes(x[0])).map(x=>x[0]);
 const LITE=k=>/^(Bruschette|Toast)/.test(R[k].n[0]); // buoni a pranzo, pochi per una cena
 const PROT=k=>RC[k].tot[1]/RC[k].tot[0]*100; // grammi di proteine ogni 100 kcal
-const profBonus=k=>{const p=prof();return p==="gym"?Math.min(.5,Math.max(0,PROT(k)-3)*.1):p==="save"?Math.max(0,1.6-unitCost(k))*.2:p==="fam"?(R[k].t<=30?.12:0):p==="lose"?Math.max(0,650-RC[k].tot[0])*.0004:0};
+const profBonus=k=>{const p=prof();return p==="gym"?Math.min(.5,Math.max(0,PROT(k)-3)*.1):p==="save"?Math.max(0,1.6-unitCost(k))*.2:p==="sano"?(HEAL(k)?.35:0)+Math.min(3,vegN(k))*.08:p==="fam"?(R[k].t<=30?.12:0):p==="lose"?Math.max(0,650-RC[k].tot[0])*.0004:0};
 function pick(goal,used,have,w,same,week){ // vicino alle calorie del pasto, meglio se hai gia' gli ingredienti
   const seen=new Set(week.flatMap(z=>R[z].i.map(x=>x[0])));let best=null;const no=bad(),FT=R.map((r,k)=>fit(k));
   R.forEach((r,k)=>{if(!okR(k,no))return;const again=used.includes(k)?2:0;const e=RC[k].tot[0];
@@ -1180,7 +1191,7 @@ function renderMe(){
   const P1=el("div","card pbox"),row=(a,b,f,id)=>{const q=el("button","prow"),z=el("span","",a);z.append(el("small","",b));q.id=id;q.append(z);q.onclick=f;P1.append(q)},openSet=(...ids)=>()=>{go(1);$("set").hidden=false;$("set").open=true;ids.forEach(i=>$(i).open=true);$(ids[0]||"set").scrollIntoView({block:"start"})};
   if(plan){
     const lk=TL.filter(k=>taste[k]>0).length,dk=TL.filter(k=>taste[k]<0).length;
-    row(pt("p_goal"),plan.gen?(WHY.findIndex(x=>x[0]===prof())>=0?pt("whyp")[WHY.findIndex(x=>x[0]===prof())][0]:pt("gs")[2]):$("goal").selectedOptions[0].textContent+" \u00b7 "+plan.kcal+" kcal",openSet("det"),"r_g");
+    row(pt("p_goal"),plan.gen?(WHY.findIndex(x=>x[0]===prof())>=0?pt("whyp")[WHY.findIndex(x=>x[0]===prof())][0]:pt("gs")[2]):$("goal").selectedOptions[0].textContent+" \u00b7 "+plan.kcal+" kcal",()=>{gopen=!gopen;renderPlan();$("r_g").focus({preventScroll:true})},"r_g");if(gopen){goalBtns(P1,"mg");P1.lastChild.style.margin="4px 0 16px"}
     row(pt("p_ppl"),ppS(),openSet(),"r_p");row(pt("b_t"),bud()?pt("b_pw")(gbp0(bud())):pt("b_no"),()=>{budOpen=true;go(2);const z=$("s_bud");if(z)z.focus()},"r_b");
     row(pt("no"),AVOID.filter(a=>avoid.includes(a[0])).map(a=>a[1+L]).join(", ")||pt("p_no"),openSet("nod"),"r_n");
     row(pt("taste"),lk||dk?[lk?"\u2665 "+lk:"",dk?"\u2715 "+dk:""].filter(Boolean).join("  "):pt("p_no"),openSet("tad"),"r_t");
