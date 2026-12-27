@@ -954,7 +954,7 @@ function renderNow(){
   const o=$("now");o.replaceChildren();
   if(step&&wzv===3){wizard(o);return}
   const i=dayI(),H=el("section","hero"),dd=disc();if(dd)o.append(dd);
-  const foot=()=>{const f=el("section","tru");pt("tru").forEach(x=>f.append(el("p","",x)));o.append(f)};
+  const foot=()=>{const f=el("section","tru");pt("tru").forEach((x,n)=>f.append(el("p","",fam&&n===2?pt("fm_pr"):x)));o.append(f)};
   if(i<0){
     if(plan){const q=el("button","gosh"),z=el("span");q.id="n_new";q.innerHTML=BAG;z.append(el("b","",pt("n_new")),el("small","",pt("n_news")));q.append(z,el("i"));q.onclick=()=>setStep("home");o.append(homeStrip(),q)}
     else o.append(homeStrip());
