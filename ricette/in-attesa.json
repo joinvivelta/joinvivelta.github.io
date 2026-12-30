@@ -1,0 +1,471 @@
+{
+ "piatti_senza_foto_gia_scritti": [
+  {
+   "slug": "polenta-salsiccia",
+   "foto_da_guardare": [
+    "Polenta con salsicce.jpg",
+    "avlxyz",
+    "CC BY-SA 2.0"
+   ],
+   "piatto": {
+    "n": [
+     "Polenta con salsiccia e funghi",
+     "Polenta with sausage and mushrooms"
+    ],
+    "w": "nord veneto lombardia trentino",
+    "z": "it",
+    "t": 45,
+    "o": 1,
+    "nd": 0,
+    "i": [
+     [
+      "polenta",
+      "130 g",
+      "130 g"
+     ],
+     [
+      "salsicce",
+      "4",
+      "4"
+     ],
+     [
+      "funghi",
+      "200 g",
+      "200 g"
+     ],
+     [
+      "pomodori",
+      "200 g",
+      "200 g"
+     ],
+     [
+      "cipolla",
+      "½",
+      "½"
+     ],
+     [
+      "formaggio",
+      "20 g",
+      "20 g",
+      1
+     ]
+    ],
+    "s": [
+     [
+      "Rosola le salsicce a pezzi nell'olio per 8 minuti.",
+      "Aggiungi la cipolla e i funghi a fette e cuoci 8 minuti.",
+      "Unisci i pomodori e cuoci 20 minuti. Le salsicce non devono essere rosa dentro.",
+      "Intanto porta a bollore 600 ml di acqua salata, versa la polenta a pioggia e mescola. Segui i tempi della confezione: istantanea 5 minuti, classica 40.",
+      "Versa la polenta nei piatti, mettici sopra il sugo e, se ce l'hai, il formaggio."
+     ],
+     [
+      "Brown the chopped sausages in the oil for 8 minutes.",
+      "Add the onion and sliced mushrooms and cook 8 minutes.",
+      "Add the tomatoes and simmer 20 minutes. The sausages must not be pink inside.",
+      "Meanwhile bring 600 ml of salted water to the boil, rain in the polenta and stir. Follow the packet: quick-cook takes 5 minutes, traditional 40.",
+      "Spoon the polenta onto plates, top with the sauce and, if you have it, the cheese."
+     ]
+    ]
+   }
+  },
+  {
+   "slug": "ribollita",
+   "foto_da_guardare": [
+    "Ribollita Siena.jpg",
+    "Ta4e Negodue",
+    "CC BY-SA 4.0"
+   ],
+   "piatto": {
+    "n": [
+     "Ribollita",
+     "Ribollita, Tuscan bean and cabbage soup"
+    ],
+    "w": "toscana zuppa cavolo nero",
+    "z": "it",
+    "t": 60,
+    "o": 3,
+    "nd": 0,
+    "i": [
+     [
+      "fagioli",
+      "1 barattolo",
+      "1 tin"
+     ],
+     [
+      "cavolo",
+      "250 g",
+      "250 g"
+     ],
+     [
+      "pane",
+      "3 fette, raffermo",
+      "3 slices, stale"
+     ],
+     [
+      "carote",
+      "2",
+      "2"
+     ],
+     [
+      "sedano",
+      "1 costa",
+      "1 stick"
+     ],
+     [
+      "cipolla",
+      "1",
+      "1"
+     ],
+     [
+      "patate",
+      "1",
+      "1"
+     ],
+     [
+      "pomodori",
+      "200 g",
+      "200 g"
+     ]
+    ],
+    "s": [
+     [
+      "Rosola cipolla, carote e sedano a pezzetti in metà dell'olio per 8 minuti.",
+      "Aggiungi patata, cavolo a strisce, pomodori e un litro d'acqua. Sala e cuoci 30 minuti.",
+      "Schiaccia metà dei fagioli e uniscili tutti alla zuppa. Cuoci altri 10 minuti.",
+      "Metti il pane a pezzi nella pentola, copri e lascia 10 minuti a fuoco spento.",
+      "Servi con l'olio rimasto a crudo. Il giorno dopo, scaldata di nuovo, è ancora più buona: il nome viene da lì."
+     ],
+     [
+      "Soften the chopped onion, carrots and celery in half the oil for 8 minutes.",
+      "Add the potato, shredded cabbage, tomatoes and a litre of water. Salt and simmer 30 minutes.",
+      "Mash half the beans and stir them all into the soup. Cook 10 minutes more.",
+      "Put the torn bread in the pot, cover and leave for 10 minutes off the heat.",
+      "Serve with the remaining oil on top. It's even better reheated the next day: that's where the name comes from."
+     ]
+    ]
+   }
+  },
+  {
+   "slug": "noodles-saltati",
+   "foto_da_guardare": null,
+   "piatto": {
+    "n": [
+     "Noodles saltati con verdure e uova",
+     "Egg and vegetable stir-fried noodles"
+    ],
+    "w": "cinese chinese chow mein stir fry asiatico",
+    "z": "mondo",
+    "t": 20,
+    "o": 2,
+    "nd": 1,
+    "i": [
+     [
+      "noodles",
+      "160 g",
+      "160 g"
+     ],
+     [
+      "uova",
+      "2",
+      "2"
+     ],
+     [
+      "carote",
+      "1",
+      "1"
+     ],
+     [
+      "peperoni",
+      "1",
+      "1"
+     ],
+     [
+      "cavolo",
+      "150 g",
+      "150 g"
+     ],
+     [
+      "soia",
+      "30 g",
+      "30 g"
+     ],
+     [
+      "aglio",
+      "2 spicchi",
+      "2 cloves"
+     ],
+     [
+      "zenzero",
+      "10 g, un pezzetto",
+      "10 g, a small piece",
+      1
+     ]
+    ],
+    "s": [
+     [
+      "Cuoci i noodles come dice la confezione, scolali e sciacquali in acqua fredda.",
+      "Taglia tutte le verdure a strisce sottili.",
+      "Scalda metà dell'olio a fuoco vivo, strapazza le uova un minuto e toglile.",
+      "Con l'olio rimasto salta le verdure 5 minuti, poi l'aglio e, se ce l'hai, lo zenzero per un minuto.",
+      "Unisci noodles, uova e salsa di soia e gira 2 minuti. Non salare: la salsa di soia basta."
+     ],
+     [
+      "Cook the noodles as the packet says, drain and rinse in cold water.",
+      "Cut all the vegetables into thin strips.",
+      "Heat half the oil on a high heat, scramble the eggs for a minute and take them out.",
+      "In the remaining oil stir-fry the vegetables for 5 minutes, then the garlic and ginger, if you have it, for a minute.",
+      "Add the noodles, eggs and soy sauce and toss for 2 minutes. Don't add salt: the soy sauce is enough."
+     ]
+    ]
+   }
+  },
+  {
+   "slug": "dal",
+   "foto_da_guardare": [
+    "Dal rice with dum aloo and raw salad.jpg",
+    "Darekarpmanali",
+    "CC BY-SA 4.0"
+   ],
+   "piatto": {
+    "n": [
+     "Dal di lenticchie con riso",
+     "Lentil dal with rice"
+    ],
+    "w": "indiano indian india daal",
+    "z": "mondo",
+    "t": 35,
+    "o": 2,
+    "nd": 0,
+    "i": [
+     [
+      "lenticchie",
+      "140 g",
+      "140 g"
+     ],
+     [
+      "riso",
+      "130 g",
+      "130 g"
+     ],
+     [
+      "pomodori",
+      "200 g",
+      "200 g"
+     ],
+     [
+      "cipolla",
+      "1",
+      "1"
+     ],
+     [
+      "curry",
+      "8 g",
+      "8 g"
+     ],
+     [
+      "aglio",
+      "2 spicchi",
+      "2 cloves"
+     ],
+     [
+      "zenzero",
+      "10 g, un pezzetto",
+      "10 g, a small piece",
+      1
+     ],
+     [
+      "spinaci",
+      "100 g",
+      "100 g",
+      1
+     ]
+    ],
+    "s": [
+     [
+      "Sciacqua le lenticchie. Quelle rosse cuociono in 20 minuti, le altre anche in 40.",
+      "Rosola la cipolla nell'olio per 6 minuti. Unisci aglio, curry e, se ce l'hai, zenzero per un minuto.",
+      "Aggiungi lenticchie, pomodori e 600 ml d'acqua. Cuoci finché le lenticchie si disfano.",
+      "Intanto lessa il riso.",
+      "Sala alla fine. Se hai gli spinaci, falli appassire dentro per 2 minuti e servi con il riso."
+     ],
+     [
+      "Rinse the lentils. Red ones cook in 20 minutes, others can take 40.",
+      "Soften the onion in the oil for 6 minutes. Add the garlic, curry powder and ginger, if you have it, for a minute.",
+      "Add the lentils, tomatoes and 600 ml of water. Simmer until the lentils break down.",
+      "Meanwhile boil the rice.",
+      "Salt at the end. If you have spinach, wilt it in for 2 minutes and serve with the rice."
+     ]
+    ]
+   }
+  },
+  {
+   "slug": "curry-gamberi",
+   "foto_da_guardare": [
+    "Prawn Malai Curry.jpg",
+    "Prads2189",
+    "CC BY-SA 4.0"
+   ],
+   "piatto": {
+    "n": [
+     "Curry di gamberi al cocco",
+     "Coconut prawn curry"
+    ],
+    "w": "thai thailandese thailandia indiano",
+    "z": "mondo",
+    "t": 25,
+    "o": 1,
+    "nd": 1,
+    "i": [
+     [
+      "gamberi",
+      "200 g",
+      "200 g"
+     ],
+     [
+      "riso",
+      "150 g",
+      "150 g"
+     ],
+     [
+      "cocco",
+      "200 g",
+      "200 g"
+     ],
+     [
+      "curry",
+      "10 g",
+      "10 g"
+     ],
+     [
+      "peperoni",
+      "1",
+      "1"
+     ],
+     [
+      "cipolla",
+      "½",
+      "½"
+     ],
+     [
+      "aglio",
+      "1 spicchio",
+      "1 clove"
+     ],
+     [
+      "limone",
+      "½",
+      "½",
+      1
+     ]
+    ],
+    "s": [
+     [
+      "Metti a lessare il riso.",
+      "Rosola la cipolla e il peperone a strisce nell'olio per 7 minuti.",
+      "Aggiungi l'aglio e il curry e gira per un minuto.",
+      "Versa il latte di cocco, sala e cuoci 5 minuti.",
+      "Unisci i gamberi e cuoci 3-4 minuti, finché sono rosa e sodi. Se hai il limone, spremilo sopra e servi con il riso."
+     ],
+     [
+      "Put the rice on to boil.",
+      "Cook the onion and sliced pepper in the oil for 7 minutes.",
+      "Add the garlic and curry powder and stir for a minute.",
+      "Pour in the coconut milk, salt it and simmer 5 minutes.",
+      "Add the prawns and cook 3-4 minutes, until pink and firm. Squeeze over the lemon if you have it and serve with the rice."
+     ]
+    ]
+   }
+  },
+  {
+   "slug": "couscous-agnello",
+   "foto_da_guardare": [
+    "Moroccan cuisine-Couscous lamb berber.jpg",
+    "TheGirlsNY",
+    "CC BY-SA 2.0"
+   ],
+   "piatto": {
+    "n": [
+     "Couscous con agnello e verdure",
+     "Lamb and vegetable couscous"
+    ],
+    "w": "marocchino moroccan marocco tajine tagine",
+    "z": "mondo",
+    "t": 110,
+    "o": 1.5,
+    "nd": 0,
+    "i": [
+     [
+      "agnello",
+      "300 g, a pezzi",
+      "300 g, diced"
+     ],
+     [
+      "couscous",
+      "140 g",
+      "140 g"
+     ],
+     [
+      "carote",
+      "2",
+      "2"
+     ],
+     [
+      "zucchine",
+      "1",
+      "1"
+     ],
+     [
+      "cipolla",
+      "1",
+      "1"
+     ],
+     [
+      "ceci",
+      "½ barattolo",
+      "½ tin"
+     ],
+     [
+      "pomodori",
+      "200 g",
+      "200 g"
+     ]
+    ],
+    "s": [
+     [
+      "Asciuga l'agnello e rosolalo nell'olio a fuoco vivo per 8 minuti.",
+      "Aggiungi la cipolla e cuoci 5 minuti. Se hai cumino o cannella, mettine un pizzico.",
+      "Unisci pomodori, mezzo litro d'acqua e il sale. Copri e cuoci piano per un'ora.",
+      "Aggiungi carote e zucchina a pezzi grossi e i ceci scolati. Cuoci altri 25 minuti, finché la carne è tenera.",
+      "Versa sul couscous la stessa quantità di acqua bollente, copri 5 minuti e sgrana.",
+      "Servi la carne e le verdure sul couscous, con il loro sugo."
+     ],
+     [
+      "Dry the lamb and brown it in the oil on a high heat for 8 minutes.",
+      "Add the onion and cook 5 minutes. If you have cumin or cinnamon, add a pinch.",
+      "Add the tomatoes, half a litre of water and salt. Cover and simmer gently for an hour.",
+      "Add the carrots and courgette in large chunks and the drained chickpeas. Cook 25 minutes more, until the meat is tender.",
+      "Pour the same amount of boiling water over the couscous, cover for 5 minutes and fluff it up.",
+      "Serve the meat and vegetables on the couscous with their juices."
+     ]
+    ]
+   }
+  }
+ ],
+ "piatti_vecchi_senza_foto": {
+  "34": [
+   "Aloo Matar.JPG",
+   "Zeel Patel",
+   "CC BY-SA 4.0"
+  ],
+  "16": [
+   "Insalata-di-patate-con-tonno-cipolla-e-pomodorini.jpg",
+   "Mrmaugi",
+   "CC BY-SA 4.0"
+  ],
+  "20": [
+   "Chicken breasts in lemon sauce (71127747).jpg",
+   "Andrew Fogg",
+   "CC BY 2.0"
+  ]
+ }
+}
