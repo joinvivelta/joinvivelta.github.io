@@ -30,3 +30,6 @@ I piatti nuovi stanno in `ricette/piatti.json`. Non si scrive mai a mano dentro 
 - `node tools/ricette.mjs prova nuovi.json` controlla
 - `node tools/ricette.mjs metti nuovi.json` controlla, aggiunge e ricostruisce `index.html` e `sw.js`
 - `node tools/ricette.mjs foto N img/r-nome.webp "titolo" "autore" "licenza"` da' una foto a un piatto vecchio che non ce l'ha
+
+## Provate da noi
+`ricette/provate.json` segna i piatti cucinati davvero dai proprietari dell'app. Lo cambiano solo loro. Chi aggiunge ricette, persona o automatismo, non lo tocca mai: una ricetta non cucinata non puo' avere quel segno.

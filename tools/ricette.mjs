@@ -3,6 +3,7 @@
 //   node tools/ricette.mjs metti  nuovi.json   controlla, aggiunge a ricette/piatti.json e aggiorna index.html e sw.js
 //   node tools/ricette.mjs rifai               ricostruisce index.html e sw.js da ricette/piatti.json
 //   node tools/ricette.mjs foto N img/r-nome.webp "titolo" "autore" "licenza"   foto per un piatto vecchio che non ce l'ha
+//   node tools/ricette.mjs provata "Nome del piatto" AAAA-MM-GG "nota" "note" [img/r-nome.webp]   segno "Provata da noi", solo per piatti cucinati davvero dai proprietari
 //   node tools/ricette.mjs elenco              nomi dei piatti e ingredienti che si possono usare
 // Formato e regole: ricette/LEGGIMI.md
 import fs from"node:fs";import crypto from"node:crypto";import path from"node:path";import{fileURLToPath}from"node:url";
@@ -11,8 +12,8 @@ const [,,cmd,file]=process.argv,DB="ricette/piatti.json",FT="ricette/foto.json",
 const read=f=>fs.readFileSync(f,"utf8"),die=l=>{console.error("NON VA BENE:\n- "+l.join("\n- "));process.exit(1)};
 let page=read("index.html");
 const cut=(a,b)=>{const i=page.indexOf(a),j=page.indexOf(b,i);if(i<0||j<0)throw Error("non trovo "+a);return page.slice(i,j)};
-const BLF=/\/\*FOT\*\/[\s\S]*?\/\*FOT\*\//,BLK=/\/\*PIU\*\/[\s\S]*?\/\*PIU\*\//;if(!BLK.test(page))throw Error("index.html senza il contenitore dei piatti");
-const src=(cut("const ING={","const r10=")).replace(BLK,"[]").replace(BLF,"{}");
+const PV="ricette/provate.json",pro=fs.existsSync(PV)?JSON.parse(read(PV)):{};const BLP=/\/\*PRO\*\/[\s\S]*?\/\*PRO\*\//,BLF=/\/\*FOT\*\/[\s\S]*?\/\*FOT\*\//,BLK=/\/\*PIU\*\/[\s\S]*?\/\*PIU\*\//;if(!BLK.test(page))throw Error("index.html senza il contenitore dei piatti");
+const src=(cut("const ING={","const r10=")).replace(BLK,"[]").replace(BLF,"{}").replace(BLP,"{}");
 const{ING,NUT,PIECE,R,OIL,calc}=new Function("PHOTO",src+";return{ING,NUT,PIECE,R,OIL,calc}")({});
 const{ACT,LBL}=new Function(cut("const AVOID=","const chk=")+";return{ACT,LBL}")();
 const PRICE=new Function(cut("const PRICE=","const PR0=").replace(/\/\*[\s\S]*?\*\//g,"")+";return PRICE")();
@@ -45,9 +46,11 @@ function check(p,all){const e=[],T=(ok,m)=>{if(!ok)e.push((p&&p.n&&p.n[0]||"?")+
   picture(p.f,T,p);
   if(!e.length){const al=k=>Object.keys(ACT).filter(a=>ids.some(x=>ACT[a].includes(x))),po=[...new Set(ids.flatMap(x=>LBL[x]||[]))];console.log("ok  "+p.n[0]+" \u2014 "+Math.round(kc)+" kcal, proteine "+Math.round(pr)+" g, "+p.t+" min; allergeni: "+(al().join(", ")||"nessuno")+(po.length?"; possibili: "+po.join(", "):""))}
   return e}
-function build(){const sum=x=>crypto.createHash("sha1").update(x).digest("hex");page=page.replace(BLK,()=>"/*PIU*/"+JSON.stringify(db).replace(/</g,"\\u003c").replace(/\u2028|\u2029/g," ")+"/*PIU*/").replace(BLF,()=>"/*FOT*/"+JSON.stringify(fot).replace(/</g,"\\u003c")+"/*FOT*/");new Function("PHOTO",cut("const ING={","const r10="))({});fs.writeFileSync("index.html",page);
+function build(){const sum=x=>crypto.createHash("sha1").update(x).digest("hex");page=page.replace(BLK,()=>"/*PIU*/"+JSON.stringify(db).replace(/</g,"\\u003c").replace(/\u2028|\u2029/g," ")+"/*PIU*/").replace(BLF,()=>"/*FOT*/"+JSON.stringify(fot).replace(/</g,"\\u003c")+"/*FOT*/").replace(BLP,()=>"/*PRO*/"+JSON.stringify(pro).replace(/</g,"\\u003c")+"/*PRO*/");new Function("PHOTO",cut("const ING={","const r10="))({});fs.writeFileSync("index.html",page);
   const v=sum(page).slice(0,8),A=["img","fonts"].flatMap(d=>fs.readdirSync(d).filter(x=>/\.(webp|woff2)$/.test(x)).map(x=>d+"/"+x)).sort();let w=read("sw.js");const w2=w.replace(/const C="mealmind-[0-9a-f]+"/,'const C="mealmind-'+v+'"').replace(/A=\[[^\]]*\]/,"A="+JSON.stringify(A));if(!w2.includes(v)||!w2.includes('A=["'))throw Error("sw.js non aggiornato");fs.writeFileSync("sw.js",w2);console.log("fatto: "+(R.length+db.length)+" piatti, versione "+v)}
 if(cmd==="elenco"){console.log("PIATTI SENZA FOTO: "+(()=>{const PH=new Function(cut("const PHOTO=","const SNAP=")+";return PHOTO")();return R.map((r,k)=>PH[k]||fot[k]?0:k+" "+r.n.join(" / ")).filter(Boolean).join("; ")})()+"\n\nPIATTI ("+(R.length+db.length)+"):\n"+[...R,...db].map(r=>r.n.join(" / ")).join("\n")+"\n\nINGREDIENTI (codice: nome; pezzo in grammi se si conta a pezzi):\n"+Object.keys(ING).map(k=>k+": "+ING[k][0]+" / "+ING[k][1]+(PIECE[k]?" ("+PIECE[k]+" g l'uno)":" (in grammi)")).join("\n"))}
+else if(cmd==="provata"){const[,,,n,d,a,b,im]=process.argv,all=[...R,...db],k=all.findIndex(r=>r.n[0]===n),e=[],T=(ok,m)=>{if(!ok)e.push(m)};T(k>=0,"non c'e' un piatto che si chiama "+n);T(/^20\d\d-\d\d-\d\d$/.test(d||"")&&d<=new Date().toISOString().slice(0,10),"data in cui e' stato cucinato");[a,b].forEach(x=>T(typeof x==="string"&&x.length<=160&&!/[<>{}@\\]|https?:/.test(x),"nota troppo lunga o con caratteri non ammessi"));
+  if(im){const f=[im,"Foto nostra","Vivelta","CC BY 4.0"];picture(f,T);if(!e.length)fot[k]=f}if(e.length)die(e);pro[n]=[d,a,b];fs.writeFileSync(PV,JSON.stringify(pro,null,1)+"\n");if(im)fs.writeFileSync(FT,JSON.stringify(fot,null,1)+"\n");build()}
 else if(cmd==="foto"){const n=+file,f=process.argv.slice(4),e=[],T=(ok,m)=>{if(!ok)e.push(m)},PH=new Function(cut("const PHOTO=","const SNAP=")+";return PHOTO")();T(Number.isInteger(n)&&R[n]&&!PH[n]&&!fot[n],"il piatto "+file+" non esiste o ha gia' una foto");picture(f,T);if(e.length)die(e);fot[n]=f;fs.writeFileSync(FT,JSON.stringify(fot,null,1)+"\n");console.log(R[n].n[0]);build()}
 else if(cmd==="rifai"){const s=new Set(R.flatMap(r=>r.n.map(nz))),e=[];db.forEach(p=>{e.push(...check(p,s));p.n&&p.n.forEach(x=>s.add(nz(x)))});if(e.length)die(e);build()}
 else if((cmd==="prova"||cmd==="metti")&&file){let a;try{a=JSON.parse(read(file))}catch(x){die(["il file non e' un JSON valido: "+x.message])}if(!Array.isArray(a)||!a.length||a.length>MAX)die(["da 1 a "+MAX+" piatti per volta"]);const s=names(),e=[];a.forEach(p=>{e.push(...check(p,s));p&&p.n&&p.n.forEach(x=>s.add(nz(x)))});if(e.length)die(e);if(cmd==="metti"){db.push(...a);fs.writeFileSync(DB,"[\n"+db.map(x=>JSON.stringify(x)).join(",\n")+"\n]\n");build()}}
